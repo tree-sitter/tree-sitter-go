@@ -60910,7 +60910,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_go(void) {
     .max_reserved_word_set_size = 25,
     .metadata = {
       .major_version = 0,
-      .minor_version = 25,
+      .minor_version = 27,
       .patch_version = 0,
     },
   };
