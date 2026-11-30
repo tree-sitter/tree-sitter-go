@@ -186,3 +186,22 @@ const (
       (identifier))
     (const_spec
       (identifier))))
+
+============================================
+Statement at the end of input
+============================================
+
+x := 1
+f()
+----
+
+(source_file
+  (short_var_declaration
+    (expression_list
+      (identifier))
+    (expression_list
+      (int_literal)))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (argument_list))))

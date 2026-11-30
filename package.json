@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-go",
-  "version": "0.25.0",
+  "version": "0.27.0",
   "description": "Go grammar for tree-sitter",
   "repository": "https://github.com/tree-sitter/tree-sitter-go",
   "license": "MIT",
@@ -40,7 +40,8 @@
     "eslint": "^9.12.0",
     "eslint-config-treesitter": "^1.0.2",
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.25.8"
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-cli": "^0.27.2"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
