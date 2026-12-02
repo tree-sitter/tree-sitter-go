@@ -1315,6 +1315,19 @@
       "type": "CHOICE",
       "members": [
         {
+          "type": "SYMBOL",
+          "name": "_non_pointer_type"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "pointer_type"
+        }
+      ]
+    },
+    "_non_pointer_type": {
+      "type": "CHOICE",
+      "members": [
+        {
           "type": "PREC_DYNAMIC",
           "value": -1,
           "content": {
@@ -1329,10 +1342,6 @@
         {
           "type": "SYMBOL",
           "name": "qualified_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "pointer_type"
         },
         {
           "type": "SYMBOL",
@@ -3932,8 +3941,17 @@
             "type": "FIELD",
             "name": "type",
             "content": {
-              "type": "SYMBOL",
-              "name": "_type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_non_pointer_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "parenthesized_type"
+                }
+              ]
             }
           },
           {
@@ -7012,11 +7030,11 @@
   ],
   "conflicts": [
     [
-      "_simple_type",
+      "_non_pointer_type",
       "_expression"
     ],
     [
-      "_simple_type",
+      "_non_pointer_type",
       "generic_type",
       "_expression"
     ],
@@ -7026,15 +7044,15 @@
     ],
     [
       "generic_type",
-      "_simple_type"
+      "_non_pointer_type"
     ],
     [
       "parameter_declaration",
-      "_simple_type"
+      "_non_pointer_type"
     ],
     [
       "type_parameter_declaration",
-      "_simple_type",
+      "_non_pointer_type",
       "_expression"
     ],
     [
@@ -7043,7 +7061,7 @@
     ],
     [
       "type_parameter_declaration",
-      "_simple_type",
+      "_non_pointer_type",
       "generic_type",
       "_expression"
     ]

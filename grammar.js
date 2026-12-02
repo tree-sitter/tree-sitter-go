@@ -85,14 +85,14 @@ module.exports = grammar({
   word: $ => $.identifier,
 
   conflicts: $ => [
-    [$._simple_type, $._expression],
-    [$._simple_type, $.generic_type, $._expression],
+    [$._non_pointer_type, $._expression],
+    [$._non_pointer_type, $.generic_type, $._expression],
     [$.qualified_type, $._expression],
-    [$.generic_type, $._simple_type],
-    [$.parameter_declaration, $._simple_type],
-    [$.type_parameter_declaration, $._simple_type, $._expression],
+    [$.generic_type, $._non_pointer_type],
+    [$.parameter_declaration, $._non_pointer_type],
+    [$.type_parameter_declaration, $._non_pointer_type, $._expression],
     [$.type_parameter_declaration, $._expression],
-    [$.type_parameter_declaration, $._simple_type, $.generic_type, $._expression],
+    [$.type_parameter_declaration, $._non_pointer_type, $.generic_type, $._expression],
   ],
 
   reserved: {
@@ -306,10 +306,14 @@ module.exports = grammar({
     parenthesized_type: $ => seq('(', $._type, ')'),
 
     _simple_type: $ => choice(
+      $._non_pointer_type,
+      $.pointer_type,
+    ),
+
+    _non_pointer_type: $ => choice(
       prec.dynamic(-1, $._type_identifier),
       $.generic_type,
       $.qualified_type,
-      $.pointer_type,
       $.struct_type,
       $.interface_type,
       $.array_type,
@@ -768,7 +772,8 @@ module.exports = grammar({
     )),
 
     type_conversion_expression: $ => prec.dynamic(-1, seq(
-      field('type', $._type),
+      // A conversion to a pointer type requires parentheses around the type.
+      field('type', choice($._non_pointer_type, $.parenthesized_type)),
       '(',
       field('operand', $._expression),
       optional(','),
