@@ -2740,8 +2740,16 @@
                   "type": "FIELD",
                   "name": "initializer",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "_simple_statement"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_simple_statement"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
                   }
                 },
                 {
@@ -2978,8 +2986,16 @@
                   "type": "FIELD",
                   "name": "initializer",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "_simple_statement"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_simple_statement"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
                   }
                 },
                 {
@@ -3143,8 +3159,16 @@
                   "type": "FIELD",
                   "name": "initializer",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "_simple_statement"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_simple_statement"
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
                   }
                 },
                 {

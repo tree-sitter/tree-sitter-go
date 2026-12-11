@@ -909,3 +909,51 @@ x := T { a: b }
               (identifier))
             (literal_element
               (identifier))))))))
+
+================================================================================
+empty initializers in if and switch
+================================================================================
+
+package main
+
+func f(x bool, v interface{}) {
+	if ; x {
+	}
+	switch ; {
+	}
+	switch ; x {
+	}
+	switch ; v.(type) {
+	}
+	switch ; y := v.(type) {
+	}
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter_declaration
+        name: (identifier)
+        type: (type_identifier))
+      (parameter_declaration
+        name: (identifier)
+        type: (interface_type)))
+    body: (block
+      (statement_list
+        (if_statement
+          condition: (identifier)
+          consequence: (block))
+        (expression_switch_statement)
+        (expression_switch_statement
+          value: (identifier))
+        (type_switch_statement
+          value: (identifier))
+        (type_switch_statement
+          alias: (expression_list
+            (identifier))
+          value: (identifier))))))
