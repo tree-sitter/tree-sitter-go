@@ -442,16 +442,26 @@ module.exports = grammar({
       '}',
     ),
 
+    _terminated_statements: $ => repeat1(seq($._statement, terminator)),
+
     statement_list: $ => choice(
       seq(
-        $._statement,
-        repeat(seq(terminator, $._statement)),
-        optional(seq(
-          terminator,
-          optional(alias($.empty_labeled_statement, $.labeled_statement)),
+        $._terminated_statements,
+        optional(choice(
+          $._statement,
+          alias($.empty_labeled_statement, $.labeled_statement),
         )),
       ),
+      $._statement,
       alias($.empty_labeled_statement, $.labeled_statement),
+    ),
+
+    _case_statement_list: $ => choice(
+      seq(
+        $._terminated_statements,
+        optional($._statement),
+      ),
+      $._statement,
     ),
 
     _statement: $ => choice(
@@ -534,6 +544,7 @@ module.exports = grammar({
     empty_labeled_statement: $ => seq(
       field('label', alias($.identifier, $.label_name)),
       ':',
+      optional(alias($.empty_labeled_statement, $.labeled_statement)),
     ),
 
     // This is a hack to prevent `fallthrough_statement` from being parsed as
@@ -598,11 +609,24 @@ module.exports = grammar({
       )),
       field('value', optional($._expression)),
       '{',
-      repeat(choice($.expression_case, $.default_case)),
+      optional(seq(
+        repeat(choice($.expression_case, $.default_case)),
+        choice(
+          alias($._final_expression_case, $.expression_case),
+          alias($._final_default_case, $.default_case),
+        ),
+      )),
       '}',
     ),
 
     expression_case: $ => seq(
+      'case',
+      field('value', $.expression_list),
+      ':',
+      optional(alias($._case_statement_list, $.statement_list)),
+    ),
+
+    _final_expression_case: $ => seq(
       'case',
       field('value', $.expression_list),
       ':',
@@ -612,6 +636,12 @@ module.exports = grammar({
     default_case: $ => seq(
       'default',
       ':',
+      optional(alias($._case_statement_list, $.statement_list)),
+    ),
+
+    _final_default_case: $ => seq(
+      'default',
+      ':',
       optional($.statement_list),
     ),
 
@@ -619,7 +649,13 @@ module.exports = grammar({
       'switch',
       $._type_switch_header,
       '{',
-      repeat(choice($.type_case, $.default_case)),
+      optional(seq(
+        repeat(choice($.type_case, $.default_case)),
+        choice(
+          alias($._final_type_case, $.type_case),
+          alias($._final_default_case, $.default_case),
+        ),
+      )),
       '}',
     ),
 
@@ -636,9 +672,18 @@ module.exports = grammar({
       ')',
     ),
 
+    _type_case_types: $ => commaSep1($._type),
+
     type_case: $ => seq(
       'case',
-      field('type', commaSep1($._type)),
+      field('type', $._type_case_types),
+      ':',
+      optional(alias($._case_statement_list, $.statement_list)),
+    ),
+
+    _final_type_case: $ => seq(
+      'case',
+      field('type', $._type_case_types),
       ':',
       optional($.statement_list),
     ),
@@ -646,11 +691,24 @@ module.exports = grammar({
     select_statement: $ => seq(
       'select',
       '{',
-      repeat(choice($.communication_case, $.default_case)),
+      optional(seq(
+        repeat(choice($.communication_case, $.default_case)),
+        choice(
+          alias($._final_communication_case, $.communication_case),
+          alias($._final_default_case, $.default_case),
+        ),
+      )),
       '}',
     ),
 
     communication_case: $ => seq(
+      'case',
+      field('communication', choice($.send_statement, $.receive_statement)),
+      ':',
+      optional(alias($._case_statement_list, $.statement_list)),
+    ),
+
+    _final_communication_case: $ => seq(
       'case',
       field('communication', choice($.send_statement, $.receive_statement)),
       ':',

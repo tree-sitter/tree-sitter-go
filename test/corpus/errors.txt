@@ -59,3 +59,46 @@ func b() {
                 (call_expression
                   (identifier)
                   (argument_list))))))))))
+
+=================================================
+Stacked labels before another case
+=================================================
+
+package main
+
+func h(x int) {
+	switch x {
+	case 1:
+	L:
+	L1:
+	case 2:
+	}
+}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list
+      (parameter_declaration
+        name: (identifier)
+        type: (type_identifier)))
+    body: (block
+      (statement_list
+        (expression_switch_statement
+          value: (identifier)
+          (expression_case
+            value: (expression_list
+              (int_literal))
+            (statement_list
+              (labeled_statement
+                label: (label_name)
+                (expression_statement
+                  (identifier)))
+              (ERROR)))
+          (expression_case
+            value: (expression_list
+              (int_literal))))))))
