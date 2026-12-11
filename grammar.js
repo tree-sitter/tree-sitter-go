@@ -178,7 +178,8 @@ module.exports = grammar({
         $.const_spec,
         seq(
           '(',
-          repeat(seq($.const_spec, terminator)),
+          // The last spec may be followed directly by ')': 'const ( F = 1 )'.
+          optionalTrailingSep($.const_spec, terminator),
           ')',
         ),
       ),
