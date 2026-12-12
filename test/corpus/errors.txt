@@ -102,3 +102,30 @@ func h(x int) {
           (expression_case
             value: (expression_list
               (int_literal))))))))
+
+=================================================
+Single label before another case
+=================================================
+
+package p
+func f(){switch{case true: _: default:}}
+
+---
+
+(source_file
+  (package_clause
+    (package_identifier))
+  (function_declaration
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (statement_list
+        (expression_switch_statement
+          (expression_case
+            value: (expression_list
+              (true))
+            (statement_list
+              (expression_statement
+                (identifier))))
+          (ERROR)
+          (default_case))))))
